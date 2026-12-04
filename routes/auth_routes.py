@@ -1,12 +1,12 @@
 from fastapi import APIRouter, Depends, HTTPException
-from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 import jwt
 import os
 
 from database.connection import get_db
 from models.admin import Admin
-from schemas.admin import AdminCreate, AdminLogin
+from schemas.admin import AdminCreate
 from core.security import (
     hash_password,
     verify_password,
@@ -18,7 +18,10 @@ router = APIRouter(
     tags=["Authentication"]
 )
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+oauth2_scheme = OAuth2PasswordBearer(
+    tokenUrl="/auth/login"
+)
+
 
 
 # ADMIN REGISTRATION
@@ -51,8 +54,10 @@ def register_admin(data: AdminCreate, db: Session = Depends(get_db)):
 
 # ADMIN LOGIN
 @router.post("/login")
-def login_admin(data: AdminLogin, db: Session = Depends(get_db)):
-
+def login_admin(
+    data: OAuth2PasswordRequestForm = Depends(),
+    db: Session = Depends(get_db)
+):
     admin = db.query(Admin).filter(
         Admin.username == data.username
     ).first()
@@ -74,7 +79,6 @@ def login_admin(data: AdminLogin, db: Session = Depends(get_db)):
         "access_token": token,
         "token_type": "bearer"
     }
-
 
 # GET CURRENT ADMIN
 def get_current_admin(

@@ -1,3 +1,6 @@
+from fastapi.staticfiles import StaticFiles
+
+
 from fastapi import FastAPI
 
 from database.connection import Base, engine
@@ -44,3 +47,9 @@ from models.admin import Admin
 
 # Create all database tables
 Base.metadata.create_all(bind=engine)
+
+app.mount(
+    "/dashboard",
+    StaticFiles(directory="../frontend", html=True),
+    name="frontend"
+)
