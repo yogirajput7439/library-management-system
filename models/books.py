@@ -1,3 +1,5 @@
+# sql database 
+
 from sqlalchemy import Column, Integer, String
 from database.connection import Base
 
