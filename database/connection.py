@@ -23,6 +23,8 @@ SessionLocal = sessionmaker(
 class Base(DeclarativeBase):
     pass
 
+# Create session to do crud opration on sql database
+
 def get_db():
     db = SessionLocal()
 
