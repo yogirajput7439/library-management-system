@@ -1,3 +1,5 @@
+ # SQL Table For do operations 
+
 from sqlalchemy import Column, Integer, Date, ForeignKey
 from sqlalchemy import String
 from database.connection import Base
