@@ -32,7 +32,8 @@ def create_book(book: BookCreate, db: Session = Depends(get_db)):
         quantity=book.quantity,
         available_quantity=book.quantity
     )
-
+    
+    # SAVE THE NEW BOOK IN DATABASE
     db.add(new_book)
     db.commit()
     db.refresh(new_book)
